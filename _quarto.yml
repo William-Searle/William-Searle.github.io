@@ -1,0 +1,70 @@
+project:
+  type: website
+  output-dir: _site
+  # Pages listed here are rendered even if nothing links to them
+  render:
+    - "*.qmd"
+    - "*.md"
+    - "*.ipynb"
+    - "!README.md"
+
+website:
+  title: "William Searle"
+  site-url: "https://USERNAME.github.io"  # TODO: your final URL (or custom domain)
+  description: "Physicist moving into quantitative finance: research, notes, notebooks."
+  favicon: images/favicon.png
+  open-graph: true                     # nice previews when links are shared on LinkedIn etc.
+  twitter-card: true
+  search: true
+  page-navigation: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: About
+      - href: research/index.qmd
+        text: Research
+      - href: projects/index.qmd
+        text: Projects
+      - href: publications.qmd
+        text: Publications & Talks
+      - href: blog/index.qmd
+        text: Blog
+      - href: cv.qmd
+        text: CV
+    right:
+      - icon: github
+        href: https://github.com/William-Searle
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/in/USERNAME  # TODO
+        aria-label: LinkedIn
+      - icon: envelope
+        href: william.searle.01@gmail.com
+        aria-label: Email
+      - icon: rss
+        href: blog/index.xml
+        aria-label: RSS feed
+  page-footer:
+    left: "© 2026 William Surname"
+    right: "Built with [Quarto](https://quarto.org)"
+
+  # Optional extras, uncomment when ready:
+  # google-analytics: "G-XXXXXXX"   # or use a privacy-friendly option like Plausible/GoatCounter
+  # comments:
+  #   giscus:
+  #     repo: USERNAME/USERNAME.github.io
+
+format:
+  html:
+    theme:
+      light: [flatly, styles.scss]
+      dark: [darkly, styles.scss]
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+    html-math-method: katex
+    highlight-style: github
+
+execute:
+  # Notebooks are only re-run when their source changes; results are stored in _freeze/
+  freeze: auto

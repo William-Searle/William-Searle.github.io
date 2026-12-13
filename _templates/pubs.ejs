@@ -1,0 +1,14 @@
+```{=html}
+<ul class="pub-list">
+<% for (const item of items) { %>
+<li <%= metadataAttrs(item) %>>
+<span class="pub-title"><%= item.title %></span><br>
+<% if (item.authors) { %><span><%= item.authors %></span><br><% } %>
+<span class="pub-meta"><% if (item.type) { %><%= item.type %> · <% } %><%= item.venue %> · <%= item.date %></span>
+<div class="pub-links">
+<% for (const key of ["arxiv", "doi", "pdf", "slides", "video", "code", "poster"]) { if (item[key]) { %><a href="<%= item[key] %>"><%= key %></a><% } } %>
+</div>
+</li>
+<% } %>
+</ul>
+```

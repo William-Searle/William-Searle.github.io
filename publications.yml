@@ -1,0 +1,30 @@
+# Your papers. Add new entries at the top; the page re-sorts by date anyway.
+# Any link field you leave out is simply not shown.
+- title: "Building a Better Beta: Nucleation and Timescales in Cosmological Phase Transitions"
+  authors: "W. Searle, C. Balázs"
+  venue: "JCAP (submitted)"
+  date: 2026-08-31
+  arxiv: https://arxiv.org/abs/2608.30115
+  doi: https://doi.org/10.48550/arXiv.2608.30115
+
+- title: "HydroGrav: Precise hydrodynamics and gravitational waves for cosmological phase transitions"
+  authors: "F. Linton, W. Searle, X. Wang, C. Balázs"
+  venue: "JCAP (submitted)"
+  date: 2026-06-26
+  arxiv: https://arxiv.org/abs/2606.27775
+  doi: https://doi.org/10.48550/arXiv.2606.27775
+
+- title: "Machine learning left-right breaking from gravitational waves"
+  authors: "W. Searle, C. Balázs, Y. Xiao and Y. Zhang"
+  venue: "JCAP 11 (2025) 034"
+  date: 2025-12-11
+  arxiv: https://arxiv.org/abs/2506.09319v2
+  doi: https://doi.org/10.1088/1475-7516/2025/11/034
+
+- title: "PhaseTracer2: from the effective potential to gravitational waves"
+  authors: "P. Athron, C. Balázs, A. Fowlie, L. Morris, W. Searle, Y. Xiao, Y. Zhang"
+  venue: "EPJ C 85 (2025) 559"
+  date: 2025-05-21
+  arxiv: https://arxiv.org/abs/2412.04881
+  doi: https://doi.org/10.1140/epjc/s10052-025-14258-y
+  code: https://github.com/PhaseTracer/PhaseTracer

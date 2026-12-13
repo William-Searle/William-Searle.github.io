@@ -1,0 +1,14 @@
+---
+title: "CV"
+toc: false
+---
+
+<!-- TODO: replace files/cv.pdf with your CV (same filename keeps this page working). -->
+
+[Download CV (PDF)](files/cv.pdf){.btn .btn-primary .btn-sm}
+
+```{=html}
+<object data="files/cv.pdf" type="application/pdf" width="100%" style="height: 85vh; margin-top: 1rem;">
+  <p>Your browser can't display the PDF here. <a href="files/cv.pdf">Download it instead.</a></p>
+</object>
+```

@@ -1,0 +1,16 @@
+---
+title: "Blog"
+toc: false
+listing:
+  contents: posts
+  sort: "date desc"
+  type: default
+  categories: true
+  sort-ui: true
+  filter-ui: true
+  feed: true          # creates blog/index.xml so people can subscribe
+page-layout: full
+title-block-banner: false
+---
+
+Notes on physics, data inference and quantitative finance. Many posts are Jupyter notebooks, with the code included.

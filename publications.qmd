@@ -1,0 +1,26 @@
+---
+title: "Publications & Talks"
+listing:
+  - id: pubs
+    contents: publications.yml
+    template: _templates/pubs.ejs
+    sort: "date desc"
+    date-format: "YYYY"
+  - id: talks
+    contents: talks.yml
+    template: _templates/pubs.ejs
+    sort: "date desc"
+    date-format: "MMM YYYY"
+---
+
+Below is list of my publications, talks, and presentations. Also available at [Google Scholar](https://scholar.google.com/citations?user=N8jB2JEAAAAJ&hl=en&oi=ao) and [INSPIRE-HEP](https://inspirehep.net/authors/2856846).
+
+## Selected Publications
+
+::: {#pubs}
+:::
+
+## Talks and Posters
+
+::: {#talks}
+:::

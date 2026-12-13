@@ -1,0 +1,13 @@
+---
+title: "Projects"
+toc: false
+listing:
+  contents: "*/index.md"
+  sort: "date desc"
+  type: grid
+  grid-columns: 2
+  fields: [image, title, description, categories]
+---
+
+Self-contained technical projects with code, mostly in quantitative finance and scientific computing.
+Each one links to its GitHub repository.

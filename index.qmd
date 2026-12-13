@@ -1,0 +1,58 @@
+---
+title: "William Searle"
+subtitle: "PhD in Theoretical & Computational Physics"
+image: images/profile.jpg
+toc: false
+about:
+  template: trestles
+  image-shape: round
+  image-width: 14em
+  links:
+    - icon: file-earmark-person
+      text: CV
+      href: cv.qmd
+    - icon: github
+      text: GitHub
+      href: https://github.com/William-Searle
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/USERNAME
+    - icon: mortarboard
+      text: Google Scholar
+      href: https://scholar.google.com/citations?user=N8jB2JEAAAAJ&hl=en&oi=ao
+    - icon: envelope
+      text: Email
+      href: mailto:william.searle.01@gmail.com
+---
+
+<!-- TODO: rewrite in your own voice. Keep the first two sentences punchy:
+     a recruiter should know who you are and what you want within 10 seconds. -->
+
+I'm a physicist finishing my PhD in theoretical and computational physics, where I study
+**cosmological phase transitions** and the gravitational waves they produce. My work combines
+numerical simulation, parameter scans over large model spaces and statistical inference.
+
+I'm now moving into **quantitative finance**, where the same toolkit (stochastic
+processes, Monte Carlo methods, numerical PDEs and careful uncertainty quantification)
+applies to pricing, risk and data-driven modelling.
+
+::: {.status-box}
+**Currently:** finishing my thesis · building an [option pricing engine](projects/option-pricing-engine/index.md) in C++/Python ·
+open to quant / data science roles from 2027.
+:::
+
+## Education
+
+- **PhD, Physics**, Monash University · 2024 - 2027 (Expected)
+  Thesis: *Towards Precision Gravitational Waves in Cosmological Phase Transitions* · Supervisor: C. Balázs
+- **BSc (Hons), Theoretical Physics**, Monash University · 2023
+- **BSc, Mathematics & Physics**, University of Tasmania · 2020 - 2022
+
+## Skills
+
+- **Programming:** Python (NumPy, SciPy, pandas), C++, Git, HPC/cluster computing
+- **Methods:** Machine learning, Gaussian processes, numerical ODE/PDE solvers, Bayesian inference & MCMC, parameter scans, optimisation
+
+## Teaching
+
+Tutor for undergraduate units including *Unit A*, *Unit B* and *Unit C*.

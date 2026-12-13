@@ -1,0 +1,23 @@
+---
+title: "Research"
+toc: false
+listing:
+  contents: posts
+  sort: "date desc"
+  type: grid
+  grid-columns: 2
+  categories: true
+  fields: [image, date, title, description, categories]
+---
+
+<!-- TODO: a short, non-specialist overview. Write it for a smart reader outside physics
+     (e.g. an interviewer at a trading firm). Lead with the question, then the method. -->
+
+My PhD research asks what happened when the early universe cooled through **first-order phase transitions**:
+how bubbles of the new phase nucleate and grow, how long the transition takes, and whether the resulting
+**gravitational-wave background** could be seen by future detectors.
+
+Most of the work is computational: I write and run my own code to scan large model parameter spaces, then
+compare the predictions with what detectors could measure.
+
+Below are short write-ups, figures and animations from individual projects.
