@@ -1,29 +1,33 @@
 ---
 title: "William Searle"
-subtitle: "PhD in Theoretical & Computational Physics"
-image: images/profile.jpg
+image: images/profile.jpg          # used for link previews (LinkedIn etc.)
 toc: false
-about:
-  template: trestles
-  image-shape: round
-  image-width: 14em
-  links:
-    - icon: file-earmark-person
-      text: CV
-      href: cv.qmd
-    - icon: github
-      text: GitHub
-      href: https://github.com/William-Searle
-    - icon: linkedin
-      text: LinkedIn
-      href: https://www.linkedin.com/in/USERNAME
-    - icon: mortarboard
-      text: Google Scholar
-      href: https://scholar.google.com/citations?user=N8jB2JEAAAAJ&hl=en&oi=ao
-    - icon: envelope
-      text: Email
-      href: mailto:william.searle.01@gmail.com
+body-classes: home                 # hooks the hero styles in styles.scss
 ---
+
+<!-- Hero: the photo floats right, so text runs beside it and then
+     spans the full width once it passes the bottom of the photo. -->
+
+::: {.hero-photo}
+![](images/profile.jpg){fig-alt="Portrait of William Searle"}
+:::
+
+# William Searle
+
+::: {.hero-subtitle}
+PhD in Theoretical & Computational Physics
+:::
+
+<!-- Link buttons: shown as a 3-column grid (2 on phones). Row 1: career / contact · Row 2: work.
+     Icons are Bootstrap Icons names: https://icons.getbootstrap.com -->
+::: {.hero-links}
+[<i class="bi bi-file-earmark-person"></i> CV](cv.qmd)
+[<i class="bi bi-linkedin"></i> LinkedIn](https://www.linkedin.com/in/USERNAME)
+[<i class="bi bi-envelope"></i> Email](mailto:william.searle.01@gmail.com)
+[<i class="bi bi-github"></i> GitHub](https://github.com/William-Searle)
+[<i class="bi bi-mortarboard"></i> Google Scholar](https://scholar.google.com/citations?user=N8jB2JEAAAAJ&hl=en&oi=ao)
+[<i class="bi bi-youtube"></i> YouTube](https://www.youtube.com/@WilliamSearle-w2d)
+:::
 
 <!-- TODO: rewrite in your own voice. Keep the first two sentences punchy:
      a recruiter should know who you are and what you want within 10 seconds. -->

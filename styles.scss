@@ -1,31 +1,147 @@
 /*-- scss:defaults --*/
+// "Ink" theme: minimal, monochrome with one indigo accent.
+// Colours live in the $ink-* palette below; styles-dark.scss overrides them for dark mode.
+
+$ink-bg:           #ffffff !default;
+$ink-text:         #3f3f46 !default;   // body copy
+$ink-heading:      #09090b !default;   // headings, titles, strong
+$ink-muted:        #71717a !default;   // meta text, inactive nav
+$ink-faint:        #a1a1aa !default;   // footer
+$ink-border:       #ececef !default;   // hairlines, card borders
+$ink-border-hover: #d4d4d8 !default;
+$ink-subtle:       #f4f4f5 !default;   // tag / chip background
+$ink-accent:       #4f46e5 !default;   // indigo
+$ink-accent-soft:  #f5f7ff !default;   // call-out background
+$ink-accent-line:  #e0e7ff !default;   // call-out border
+$ink-photo-offset: #eef0fb !default;   // offset block behind the profile photo
+$ink-shadow:       rgba(9, 9, 11, 0.18) !default;
+
 $font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-size-root: 17px;
 $headings-font-weight: 600;
+$border-radius: 0.75rem;
+
+$body-bg: $ink-bg;
+$body-color: $ink-text;
+$headings-color: $ink-heading;
+$primary: $ink-accent;
+$link-color: $ink-accent;
 $link-decoration: none;
+$navbar-bg: $ink-bg;
+$navbar-fg: $ink-muted;
+$navbar-hl: $ink-heading;
+$footer-bg: $ink-bg;
 
 /*-- scss:rules --*/
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
 
-.navbar-brand { font-weight: 600; letter-spacing: -0.01em; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+h1, h2, h3, .title { letter-spacing: -0.025em; }
+h2 { border-bottom: none; margin-top: 2.5rem; font-size: 1.35rem; }
+strong { color: $ink-heading; }
 
-// Publications & talks list
-.pub-list { list-style: none; padding-left: 0; }
-.pub-list li { margin-bottom: 1.4rem; }
-.pub-title { font-weight: 600; }
-.pub-meta { opacity: 0.75; font-size: 0.92em; }
-.pub-links a {
-  display: inline-block;
-  font-size: 0.8em;
-  padding: 0.1rem 0.55rem;
-  margin: 0.3rem 0.35rem 0 0;
-  border: 1px solid currentColor;
-  border-radius: 999px;
+// ---- Navbar: hairline border, translucent + blurred -------------------------
+.navbar {
+  background: rgba($ink-bg, 0.82) !important;
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid $ink-border;
+  box-shadow: none;
+}
+.navbar-brand .navbar-title { font-weight: 600; letter-spacing: -0.02em; color: $ink-heading; }
+.navbar .nav-link { font-size: 0.92rem; font-weight: 500; }
+.navbar .nav-link.active { color: $ink-heading !important; }
+
+// ---- Page titles ------------------------------------------------------------
+.quarto-title .title { font-size: 2.6rem; font-weight: 600; }
+#title-block-header { margin-bottom: 1.5rem; }
+
+// ---- About page hero (index.qmd, body class "home") -------------------------
+// The photo floats right, so text runs beside it and then spans the full width below it.
+.home {
+  // The name is set in the hero (# William Searle), so hide Quarto's own title block
+  #title-block-header { display: none; }
+
+  .hero-photo {
+    float: right; width: 15.5rem;
+    margin: 0.5rem 14px 2rem 2.5rem;   // right margin leaves room for the offset block
+    p { margin: 0; }
+    img { width: 100%; border-radius: $border-radius; box-shadow: 14px 14px 0 $ink-photo-offset; }
+  }
+  #quarto-document-content h1 {
+    font-size: 3.4rem; font-weight: 600; line-height: 1.05; letter-spacing: -0.035em;
+    color: $ink-heading; margin: 0.5rem 0 0.6rem;
+  }
+  .hero-subtitle { font-size: 1.2rem; color: $ink-muted; margin-bottom: 1.6rem; p { margin: 0; } }
+
+  // Link buttons: a 3-column grid of equal-width pills (6 links → two rows of 3)
+  .hero-links p {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;
+    max-width: 27rem; margin: 0 0 2rem;
+  }
+  .hero-links a {
+    display: block; text-align: center; white-space: nowrap;
+    font-size: 0.8rem; font-weight: 500; color: $ink-text;
+    padding: 0.32rem 0.5rem; border: 1px solid $ink-border; border-radius: 999px;
+    transition: all 0.15s ease;
+    i { margin-right: 0.2rem; }
+    &:hover { border-color: $ink-heading; color: $ink-heading; background: $ink-subtle; }
+  }
+
+  // Keep the call-out box from running underneath the photo
+  .status-box { display: flow-root; }
 }
 
-// "Currently" call-out on the About page
+// Narrow screens: photo on top, centred; no offset block
+@media (max-width: 991.98px) {
+  .home {
+    .hero-photo { float: none; margin: 0.5rem auto 1.75rem; img { box-shadow: none; } }
+    #quarto-document-content h1, .hero-subtitle { text-align: center; }
+    .hero-links p { margin-left: auto; margin-right: auto; }
+  }
+}
+// Phones: 3 columns is too tight for "Google Scholar", so use 2 (three rows).
+@media (max-width: 480px) {
+  .home .hero-links p { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+// ---- Listing cards ----------------------------------------------------------
+.quarto-grid-item.card {
+  background: $ink-bg;
+  border: 1px solid $ink-border; border-radius: $border-radius; overflow: hidden;
+  box-shadow: none; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  &:hover { transform: translateY(-3px); border-color: $ink-border-hover; box-shadow: 0 12px 32px -12px $ink-shadow; }
+  .card-title { font-weight: 600; letter-spacing: -0.015em; color: $ink-heading; }
+  .card-img-top, .card-img-top img, .listing-item-img-placeholder { border-radius: 0; }
+  .listing-item-img-placeholder { background: $ink-subtle !important; }
+  .listing-date { font-size: 0.8rem; }
+}
+.listing-categories .listing-category, .quarto-category {
+  text-transform: lowercase !important; font-size: 0.75rem;
+  border: none !important; background: $ink-subtle; color: $ink-muted; border-radius: 6px; padding: 0.15rem 0.5rem;
+}
+.quarto-listing-category-title {
+  color: $ink-heading;
+}
+
+// ---- Footer -----------------------------------------------------------------
+.nav-footer { border-top: 1px solid $ink-border; font-size: 0.85rem; color: $ink-faint; }
+
+// ---- Publications & talks list ----------------------------------------------
+.pub-list { list-style: none; padding-left: 0; }
+.pub-list li { padding: 1.1rem 0; border-bottom: 1px solid $ink-border; }
+.pub-title { font-weight: 600; color: $ink-heading; }
+.pub-meta { color: $ink-muted; font-size: 0.9em; }
+.pub-links a {
+  display: inline-block; font-size: 0.78em; font-weight: 500;
+  padding: 0.12rem 0.6rem; margin: 0.45rem 0.35rem 0 0;
+  background: $ink-subtle; color: $ink-text; border-radius: 6px;
+  &:hover { background: $ink-accent; color: #fff; }
+}
+
+// ---- "Currently" call-out on the About page ---------------------------------
 .status-box {
-  border-left: 3px solid $primary;
-  padding: 0.6rem 1rem;
-  margin: 1.5rem 0;
-  background: rgba($primary, 0.06);
+  border: 1px solid $ink-accent-line; border-radius: $border-radius;
+  padding: 0.9rem 1.1rem; margin: 1.75rem 0; background: $ink-accent-soft;
+  p { margin: 0; }
 }
