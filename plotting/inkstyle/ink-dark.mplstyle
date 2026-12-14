@@ -1,0 +1,18 @@
+# Ink, dark mode: colour overrides only. Apply on top of ink.mplstyle,
+# which is what `inkstyle.use("dark")` does. Mirrors styles-dark.scss.
+
+## Same eight hues, stepped for the dark surface (validated against #0b0b0e)
+axes.prop_cycle:    cycler('color', ['818cf8', 'e76624', '00a888', 'd28e05', 'e24d8b', '0aac23', '338ced', 'eb6263'])
+
+figure.facecolor:   0b0b0e
+axes.facecolor:     0b0b0e
+text.color:         a1a1aa
+axes.edgecolor:     3a3a44
+axes.labelcolor:    a1a1aa
+axes.titlecolor:    f4f4f5
+grid.color:         232329
+xtick.color:        3a3a44
+xtick.labelcolor:   8b8b94
+ytick.color:        3a3a44
+ytick.labelcolor:   8b8b94
+legend.labelcolor:  a1a1aa

@@ -7,6 +7,7 @@ project:
     - "*.md"
     - "*.ipynb"
     - "!README.md"
+    - "!plotting/"                       # matplotlib style package, not part of the site
 
 website:
   title: "William Searle"

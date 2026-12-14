@@ -40,6 +40,31 @@ Custom domain (e.g. `williamsurname.com`, about $15/yr): add it under Settings â
 **Notebooks:** Quarto uses the outputs saved in the `.ipynb`, so run the notebook before committing.
 It does not re-execute it unless you add `execute: enabled: true`.
 
+## Plots: matching the site's style
+
+`plotting/` holds `inkstyle`, a matplotlib style with the site's fonts and colours, so every
+figure in every post looks the same. Install it once (into the environment you run notebooks in):
+
+```bash
+pip install -e plotting
+```
+
+Then, at the top of a notebook:
+
+```python
+import inkstyle
+inkstyle.use()                      # or inkstyle.use("dark")
+
+ax.plot(x, y)                                     # colours follow the site palette, in order
+ax.plot(x, y, color=inkstyle.COLORS["orange"])    # or pick one by name
+ax.imshow(z, cmap="ink")                          # sequential (magnitude)
+ax.imshow(z, cmap="ink_div", vmin=-a, vmax=a)     # diverging (signed data, centred on 0)
+```
+
+`inkstyle.style_guide()` draws the reference sheet shown in `plotting/style-guide.png`.
+Rules of thumb: use the colours in their fixed order; give 2 or more series a legend;
+use at most the first 3 colours on scatter plots.
+
 ## Search for `TODO`
 
 All placeholders (name, links, emails, education) are marked `TODO` or `USERNAME`.
